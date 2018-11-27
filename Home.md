@@ -143,6 +143,16 @@ function Plataforma() {
 ];
 }
 ```
+Recorda d'afegir la clase al `joc.html`
+```html
+  <body>
+  <script src="llibreries/p5.min.js" type="text/javascript"></script>
+  <script src="llibreries/addons/p5.dom.min.js" type="text/javascript"></script>
+  <script src="llibreries/addons/p5.sound.min.js" type="text/javascript"></script>
+  <script src="plataforma.js" type="text/javascript"></script>
+  </body>
+```
+
 IMATGE 6
 
 ***
@@ -168,6 +178,16 @@ function setup(){
 function draw(){
     background(0);  `Background de pàgina negra`
 }
+```
+Recorda d'afegir la clase al `joc.html`
+```html
+  <body>
+  <script src="llibreries/p5.min.js" type="text/javascript"></script>
+  <script src="llibreries/addons/p5.dom.min.js" type="text/javascript"></script>
+  <script src="llibreries/addons/p5.sound.min.js" type="text/javascript"></script>
+  <script src="plataforma.js" type="text/javascript"></script>
+  <script src="sketch.js" type="text/javascript"></script>
+  </body>
 ```
 
 * Aleshores afegirem la nostra `plataforma.js` a `sketch.js` de la seguent manera:
@@ -207,7 +227,7 @@ Seguidament, farem que pinti les cel·les amb diferentes condicions que comprova
 #### Creació d'arxiu `roca.js` on afegirem les roques del mapa on el pacman col·lisionara si es topa amb elles.
 * Crearem l'arxiu i afegirem la estructura principal amb la seva funció. (Cal recordar que la funció de la roca tindrà dos parametres (x,y) per rebre les dimensions)
 ```javascript
-function Roca(x,y){ `Funció amb dos parametres rebuts x,y
+function Roca(x,y){ `Funció amb dos parametres rebuts x,y`
   this.x = x;
   this.y = y;
 
@@ -216,6 +236,7 @@ function Roca(x,y){ `Funció amb dos parametres rebuts x,y
  `li direm que show es una funció la qual li passarem una imatge creada al sketch.js i les dues variables de posició`
   }
 }
+```
 
 * Crearem la imatge i la llogica a `sketch.js`
 
@@ -232,7 +253,7 @@ function setup(){
   for(var i = 0; i < plat.files; i++){    
     for(var j = 0; j < plat.columnes; j++){
        if(plat.plataforma[i][j] == '*') `A cada posició que es trobi el caràcter '*' Realitza un push a l'array de roques`
-         roques.push(new Roca(j * 32, i * 32)); `Crearem una nova roca a la posició j,i*32 (Ja que les imatges son de 32 pixels, i això compta de pixel en pixel necesitem incrementar-ho * 32 per a que ocupi la cel·la)
+         roques.push(new Roca(j * 32, i * 32)); `Crearem una nova roca a la posició j,i*32 (Ja que les imatges son de 32 pixels, i això compta de pixel en pixel necesitem incrementar-ho * 32 per a que ocupi la cel·la)`
     }
   }
 }
@@ -244,8 +265,76 @@ function draw(){
   }
 }
 ```
+Recorda d'afegir la clase al `joc.html`
+```html
+  <body>
+  <script src="llibreries/p5.min.js" type="text/javascript"></script>
+  <script src="llibreries/addons/p5.dom.min.js" type="text/javascript"></script>
+  <script src="llibreries/addons/p5.sound.min.js" type="text/javascript"></script>
+  <script src="roca.js" type="text/javascript"></script>
+  <script src="plataforma.js" type="text/javascript"></script>
+  <script src="sketch.js" type="text/javascript"></script>
+  </body>
+```
 _En aquest moment el nostre pacman es tindria que veure aixi_
 
 ***
+#### Crearem `menjar.js` per afegir el menjar per al nostre pacman
+* Un cop creat afegirem l'estructura bàsica a la classe `menjar.js`
+```javascript
+function Menjar(x,y){ `Funció amb dos parametres (x,y) per posicionar el menjar`
+    this.x = x;
+    this.y = y;
+    this.radius = 16;  `Afegirem un radius, per la desaparició de l'objecte quan el pacman passi per damunt`
+    this.show = function(){
+      image(menjarImg,this.x,this.y); `direm que .show es una funció la qual se li passa una imatge, i les variables de posició x,y`
+    }
+}
+```
+* Ara, farem el mateix que amb plataforma i roca. Afegirem la llogica i les referències a `sketch.js` de la següent manera
 
+```javascript
+var rocaImg; 
+var menjarImg; `Afegirem una variable per obtindre l'imatge en ella`
+var plat;
+var roques = []; 
+var menjars = []; `Array de menjars`
+function preload(){
+  rocaImg = loadImage("imatges/roca.bmp");
+  menjarImg = loadImage("imatges/food.png"); `Carregem l'imatge a la variable creada a l'inici`
+}
 
+function setup(){
+  createCanvas(930,640);
+  for(var i = 0; i < plat.files; i++){    
+    for(var j = 0; j < plat.columnes; j++){
+       if(plat.plataforma[i][j] == '*') 
+         roques.push(new Roca(j * 32, i * 32)); 
+       if(plat.plataforma[i][j] == '-')  `Si la posicio de i,j es igual a '-' aleshores afegirem un menjar al nostre array de menjars`
+        menjars.push(new Menjar(j * 32, i * 32));
+    }
+  }
+}
+
+function draw(){
+  background(0);
+  for(var i=0; i < roques.length; i++){  
+    roques[i].show();
+  }
+  for(var i=0; i < menjars.length; i++){
+    menjars[i].show(); `Imprimirem tot l'array de menjars cridant la funcio `.show` creada a `menjar.js``
+  }
+}
+```
+Recorda d'afegir la clase al `joc.html`
+```html
+  <body>
+  <script src="llibreries/p5.min.js" type="text/javascript"></script>
+  <script src="llibreries/addons/p5.dom.min.js" type="text/javascript"></script>
+  <script src="llibreries/addons/p5.sound.min.js" type="text/javascript"></script>
+  <script src="roca.js" type="text/javascript"></script>
+  <script src="plataforma.js" type="text/javascript"></script>
+  <script src="menjar.js" type="text/javascript"></script>
+  <script src="sketch.js" type="text/javascript"></script>
+  </body>
+```
