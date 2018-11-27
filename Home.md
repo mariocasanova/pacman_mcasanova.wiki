@@ -25,11 +25,10 @@
 
 
 * Seguidament crearem un arxiu anomenat `sketch.js` on afegirem tota la llogica i interactuarem amb tots els `.js`
+
 ***
 
 _En aquest moment el nostre projecte tindria que visualitzarse aixi_
-
-IMATGE 1
 
 ***
 
@@ -42,23 +41,26 @@ IMATGE 1
                     - `git remote add origin EnllaçRemot` (Conectar el repositori local en remot)
                     - `git push -u origin master` (Guardar els canvis al remot)
 
-IMATGE 2
+![alt text](https://github.com/mariocasanova/pacman_mcasanova/blob/master/imatges/Selecci%C3%B3_121.png)
 
 ***
 
 **- Aleshores ja podem començar a treballar, primer de tot afegirem la llibreria `p5 js` (Link de descarrega al principi de la documentació)**
 
-IMATGE 3
+![alt text](https://github.com/mariocasanova/pacman_mcasanova/blob/master/imatges/Selecci%C3%B3_122.png)
 
 ***
 
 **- Tot seguit afegirem un index.html**
 
-IMATGE 4
+![alt text](https://github.com/mariocasanova/pacman_mcasanova/blob/master/imatges/Selecci%C3%B3_123.png)
 
 ***
 
 #### Creació de la branca `develop` on afegirem tot el codi i la llogica del nostre pacman
+
+
+![alt text](https://github.com/mariocasanova/pacman_mcasanova/blob/master/imatges/Selecci%C3%B3_124.png)
 
 **- Començarem afegint un arxiu anomenat `joc.html` on afegirem tots els scripts**
 
@@ -84,6 +86,7 @@ IMATGE 4
     }
   </style>
 ```
+![alt text](https://github.com/mariocasanova/pacman_mcasanova/blob/master/imatges/Selecci%C3%B3_125.png)
 
 **- Seguidament afegirem els scripts necessaris**
 
@@ -94,8 +97,7 @@ IMATGE 4
   <script src="sketch.js" type="text/javascript"></script> `Arxiu sketch.js referenciat`
 ```
 
-IMATGE 5
-
+![alt text](https://github.com/mariocasanova/pacman_mcasanova/blob/master/imatges/Selecci%C3%B3_126.png)
 ***
 
 #### Creació plataforma
@@ -152,8 +154,7 @@ Recorda d'afegir la clase al `joc.html`
   <script src="plataforma.js" type="text/javascript"></script>
   </body>
 ```
-
-IMATGE 6
+![alt text](https://github.com/mariocasanova/pacman_mcasanova/blob/master/imatges/Selecci%C3%B3_128.png)
 
 ***
 
