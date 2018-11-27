@@ -4,13 +4,248 @@
 * Editor - [`atom`](https://atom.io/)
 * Llibreria - [`p5`](https://p5js.org/download/)
 
+
+#### Comandes bàsiques per dur a terme aquesta pràctica
+* Crear carpetes - `mkdir NomCarpeta`
+* Crear arxius - `touch NomArxiu`
+* Guardar canvis - 
+
+                   - `git add *` (Per afegir els canvis)
+
+                   - `git commit -m "Missatge"` (Per realitzar un commit amb els canvis afegits)
+
+                   - `git push -u origin BrancaActual (Pujar els canvis de local a remot)
 ***
 
 * Afegirem la nostra llibreria `p5` dins el nostre projecte amb una carpeta `llibreria`.
+* I una altra carpeta anomenada `imatges` on pujarem totes les imatges
 
 * Un cop afegida, crearem un arxiu `.html` on afegirem tots els _scripts_ `.js`
+* També un altre arxiu `.html` on crearem un menu a desició de l'usuari
+
+
 * Seguidament crearem un arxiu anomenat `sketch.js` on afegirem tota la llogica i interactuarem amb tots els `.js`
+***
 
 _En aquest moment el nostre projecte tindria que visualitzarse aixi_
+
+IMATGE 1
+
+***
+
+#### Iniciació d'exercici pacman 
+**- Primer de tot inicialitzarem el nostre repositori en local, i el conectarem amb el remot.**
+
+                    - `git init` (Inicialitzar el repositori en local)
+                    - `git add README.md` (Guardarem els canvis de README.md)
+                    - `git commit -m ""` (Realitzem un commit per tenir presència dels canvis)
+                    - `git remote add origin EnllaçRemot` (Conectar el repositori local en remot)
+                    - `git push -u origin master` (Guardar els canvis al remot)
+
+IMATGE 2
+
+***
+
+**- Aleshores ja podem començar a treballar, primer de tot afegirem la llibreria `p5 js` (Link de descarrega al principi de la documentació)**
+
+IMATGE 3
+
+***
+
+**- Tot seguit afegirem un index.html**
+
+IMATGE 4
+
+***
+
+#### Creació de la branca `develop` on afegirem tot el codi i la llogica del nostre pacman
+
+**- Començarem afegint un arxiu anomenat `joc.html` on afegirem tots els scripts**
+
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>PACMAN MARIO</title>
+    <link rel="icon" href="imatges/ghost.png">   `On afegirem el nom de el nostre head i afegirem una icona`
+  </head>
+  <style>  `Amb un estil`
+    .hidden {
+       visibility: hidden;
+    }
+
+    .visible {
+      visibility: visible;
+    }
+
+    .frame {
+      position: absolute;
+    }
+  </style>
+```
+
+**- Seguidament afegirem els scripts necessaris**
+
+```javascript
+  <script src="llibreries/p5.min.js" type="text/javascript"></script> `Referencies a la llibreria `p5.js``
+  <script src="llibreries/addons/p5.dom.min.js" type="text/javascript"></script>
+  <script src="llibreries/addons/p5.sound.min.js" type="text/javascript"></script>
+  <script src="sketch.js" type="text/javascript"></script> `Arxiu sketch.js referenciat`
+```
+
+IMATGE 5
+
+***
+
+#### Creació plataforma
+* Un cop aqui, crearem un arxiu `plataforma.js`
+* On afegirem primerament una funció sense parametres que la faigi referència
+
+```javascript
+function Plataforma() {
+  this.files = 20;
+  this.columnes = 29;
+}
+```
+`Crearem dues propietats, files i columnes per la dimensió de la nostra plataforma (x,y) i les inicialitzarem`
+* Tot seguit afegirem, una referència a la mateixa propietat plataforma.
+`this.plataforma = []` ja que plataforma es un `string[][]`
+En aquesta propietat, crearem nosaltres manualment la nostra plataforma amb un `'*'` per les parets
+i un `'-'` el cami del nostre pacman.
+
+_En aquest moment la nostra clase plataforma.js tindria que quedar aixi_
+```javascript
+function Plataforma() {
+  this.files = 20;
+  this.columnes = 29;
+  this.plataforma = [
+['*','*','*','*','*','*','*','*','*','*','*','*','*','*','*','*','*','*','*','*','*','*','*','*','*','*','*','*','*'],
+['*','-','-','-','-','*','*','-','&','*','*','&','-','-','-','-','-','&','*','*','&','-','*','*','-','-','-','-','*'],
+['*','-','*','*','-','*','*','-','*','*','-','-','*','-','*','-','*','-','-','*','*','-','*','*','-','*','*','-','*'],
+['*','-','-','*','-','*','*','-','-','*','-','*','*','-','*','-','*','*','-','*','-','-','*','*','-','*','-','-','*'],
+['*','-','-','-','-','*','*','*','-','*','-','-','*','-','*','-','*','-','-','*','-','*','*','*','-','-','-','-','*'],
+['*','*','*','-','-','-','-','-','-','-','-','-','-','-','/','-','-','-','-','-','-','-','-','-','-','-','*','*','*'],
+['*','-','*','-','*','*','-','*','-','*','*','-','-','/','/','/','-','-','*','*','-','*','-','*','*','-','*','-','*'],
+['*','-','*','-','*','-','-','*','-','*','*','-','*','*','/','*','*','-','*','*','-','*','-','-','*','-','*','-','*'],
+['*','-','-','-','-','-','-','-','-','-','-','-','*','r','g','e','*','-','-','-','-','-','-','-','-','-','-','-','*'],
+['*','-','-','-','&','-','-','-','-','-','-','-','*','/','k','/','*','-','-','-','-','-','-','-','&','-','-','-','*'],
+['*','*','-','*','*','*','*','-','*','*','*','-','*','*','*','*','*','-','*','*','*','-','*','*','*','*','-','*','*'],
+['/','*','-','-','-','-','*','-','*','&','*','-','-','-','-','-','-','-','*','&','*','-','*','-','-','-','-','*','/'],
+['/','*','-','-','-','-','-','-','*','-','*','*','*','*','-','*','*','*','*','-','*','-','-','-','-','-','-','*','/'],
+['*','*','-','*','*','*','*','-','*','-','-','-','-','*','-','*','-','-','-','-','*','-','*','*','*','*','-','*','*'],
+['*','-','-','-','-','-','*','-','*','-','-','-','-','-','-','-','-','-','-','-','*','-','*','-','-','-','-','-','*'],
+['*','-','-','-','-','-','-','-','-','-','-','*','*','*','-','*','*','*','-','-','-','-','-','-','-','-','-','-','*'],
+['*','-','*','*','-','*','*','*','*','*','-','-','-','-','-','-','-','-','-','*','*','*','*','*','-','*','*','-','*'],
+['*','-','*','*','-','*','-','-','-','*','-','-','*','*','-','*','*','-','-','*','-','-','-','*','-','*','*','-','*'],
+['*','-','-','-','-','-','-','-','-','-','-','*','*','*','&','*','*','*','-','-','-','-','-','-','-','-','-','-','*'],
+['*','*','*','*','*','*','*','*','*','*','*','*','/','/','+','/','/','*','*','*','*','*','*','*','*','*','*','*','*']
+];
+}
+```
+IMATGE 6
+
+***
+
+#### Crearem l'arxiu `sketch.js` amb l'estructura bàsica per fer referència a les demes clases
+
+* On:
+- Crearem una funció anomenada `preload()`, que es carregare primariament, per carregar tots els recursos utilitzats.
+
+_En aquesta funció afegirem totes les imatges_
+
+- També crearem una altra funció anomenada `setup()` que es el que carrega i dur a terme totes les clases.
+- I una ultima de moment, anomenada draw(), aquesta sempre s'executara i serveix per visualitzar els recursos.
+
+_En aquest moment el nostre arxiu `sketch.js` quedaria aixi_
+
+```javascript
+
+function preload(){}
+function setup(){
+    createCanvas(930,640);  `On createCanvas seran les nostres dimensions de pàgina` 
+}
+function draw(){
+    background(0);  `Background de pàgina negra`
+}
+```
+
+* Aleshores afegirem la nostra `plataforma.js` a `sketch.js` de la seguent manera:
+
+```javascript
+var plat;
+function preload(){}
+function setup(){
+    createCanvas(930,640);  `On createCanvas seran les nostres dimensions de pàgina` 
+    plat = new Plataforma();  `On inicialitzarem una nova plataforma a la variable plat (Creada a l'inici)`
+}
+function draw(){
+    background(0);  `Background de pàgina negra`
+}
+```
+* Ara tindriam que fer servir les variables files i columnes de la clase plataforma, amb la variable `plat` que te la referència de `plataforma.js`
+
+_Realitzarem dos iteracions per files i columnes_
+
+```javascript
+for(var i = 0; i < plat.files; i++){    
+    for(var j = 0; j < plat.columnes; j++){
+    }
+}
+```
+
+Recordar que files i columnes tenen el valor que em possat nosaltres manualment dins la classe, en el nostre cas seria
+
+`this.files = 20;`
+`this.columnes = 29;`
+
+Aleshores crearem files i columnes fins que `i`, `j` siguin iguals que `plat.files` i `plat.columnes`
+Seguidament, farem que pinti les cel·les amb diferentes condicions que comprovaran els caracter d'aquella posició, per això crearem el arxiu roca.js per poder pintar la nostra plataforma.
+
+***
+
+#### Creació d'arxiu `roca.js` on afegirem les roques del mapa on el pacman col·lisionara si es topa amb elles.
+* Crearem l'arxiu i afegirem la estructura principal amb la seva funció. (Cal recordar que la funció de la roca tindrà dos parametres (x,y) per rebre les dimensions)
+```javascript
+function Roca(x,y){ `Funció amb dos parametres rebuts x,y
+  this.x = x;
+  this.y = y;
+
+  this.show = function(){ 
+    image(rocaImg,x,y);
+ `li direm que show es una funció la qual li passarem una imatge creada al sketch.js i les dues variables de posició`
+  }
+}
+
+* Crearem la imatge i la llogica a `sketch.js`
+
+```javascript
+var rocaImg; `Variable que contindrà l'imatge de la roca`
+var plat;
+var roques = []; `Array on guardarem totes les roques`
+function preload(){
+  rocaImg = loadImage("imatges/roca.bmp"); `On carregarem la imatge a la variable (=) A l'arrel de l'imatge` 
+}
+
+function setup(){
+  createCanvas(930,640);
+  for(var i = 0; i < plat.files; i++){    
+    for(var j = 0; j < plat.columnes; j++){
+       if(plat.plataforma[i][j] == '*') `A cada posició que es trobi el caràcter '*' Realitza un push a l'array de roques`
+         roques.push(new Roca(j * 32, i * 32)); `Crearem una nova roca a la posició j,i*32 (Ja que les imatges son de 32 pixels, i això compta de pixel en pixel necesitem incrementar-ho * 32 per a que ocupi la cel·la)
+    }
+  }
+}
+
+function draw(){
+  background(0);
+  for(var i=0; i < roques.length; i++){  `Un cop tenim el array amb totes les posicions on hi ha el caracter cercat imprimirem`
+    roques[i].show(); `.show crida a la funció creada a `roca.js` que dona la imatge i la posició i la pinta`
+  }
+}
+```
+_En aquest moment el nostre pacman es tindria que veure aixi_
+
+***
 
 
