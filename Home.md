@@ -218,15 +218,31 @@ for(var i = 0; i < plat.files; i++){
 Recordar que files i columnes tenen el valor que em possat nosaltres manualment dins la classe, en el nostre cas seria
 
 `this.files = 20;`
+
 `this.columnes = 29;`
 
 Aleshores crearem files i columnes fins que `i`, `j` siguin iguals que `plat.files` i `plat.columnes`
 Seguidament, farem que pinti les cel·les amb diferentes condicions que comprovaran els caracter d'aquella posició, per això crearem el arxiu roca.js per poder pintar la nostra plataforma.
 
+_On `sketch.js` tindria que quedar aixi_
+
+```javascript
+var plat;
+function preload(){}
+function setup(){
+    createCanvas(930,640); 
+    plat = new Plataforma();
+}
+function draw(){
+    background(0); 
+}
+```
+
 ***
 
 #### Creació d'arxiu `roca.js` on afegirem les roques del mapa on el pacman col·lisionara si es topa amb elles.
 * Crearem l'arxiu i afegirem la estructura principal amb la seva funció. (Cal recordar que la funció de la roca tindrà dos parametres (x,y) per rebre les dimensions)
+
 ```javascript
 function Roca(x,y){ `Funció amb dos parametres rebuts x,y`
   this.x = x;
