@@ -221,7 +221,7 @@ Recordar que files i columnes tenen el valor que em possat nosaltres manualment 
 
 `this.columnes = 29;`
 
-Aleshores crearem files i columnes fins que `i`, `j` siguin iguals que `plat.files` i `plat.columnes`
+* Aleshores crearem files i columnes fins que `i`, `j` siguin iguals que `plat.files` i `plat.columnes`
 Seguidament, farem que pinti les cel·les amb diferentes condicions que comprovaran els caracter d'aquella posició, per això crearem el arxiu roca.js per poder pintar la nostra plataforma.
 
 _On `sketch.js` tindria que quedar aixi_
@@ -295,6 +295,8 @@ Recorda d'afegir la clase al `joc.html`
 ```
 _En aquest moment el nostre pacman es tindria que veure aixi_
 
+![alt text](https://github.com/mariocasanova/pacman_mcasanova/blob/master/imatges/Selecci%C3%B3_130.png)
+
 ***
 #### Crearem `menjar.js` per afegir el menjar per al nostre pacman
 * Un cop creat afegirem l'estructura bàsica a la classe `menjar.js`
@@ -355,3 +357,7 @@ Recorda d'afegir la clase al `joc.html`
   <script src="sketch.js" type="text/javascript"></script>
   </body>
 ```
+
+_En aquest moment el nostre pacman es tindria que veure aixi_
+
+![alt text](https://github.com/mariocasanova/pacman_mcasanova/blob/master/imatges/Selecci%C3%B3_132.png)
