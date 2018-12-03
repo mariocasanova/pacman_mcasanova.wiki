@@ -363,5 +363,12 @@ _En aquest moment el nostre pacman es tindria que veure aixi_
 ![alt text](https://github.com/mariocasanova/pacman_mcasanova/blob/master/imatges/Selecci%C3%B3_132.png)
 
 #### Anem doncs a crear `pacman.js` i afegir-lo al nostre mapa
-* Primer de tot necessitem crear la classe `pacman.js`
+* Primer de tot crearem una nova branca `develop-pacman` - On realitzarem tota l'acció del pacman
+
+![alt text](https://github.com/mariocasanova/pacman_mcasanova/blob/develop-pacman/imatges/Selecci%C3%B3_020.png)
+![alt text](https://github.com/mariocasanova/pacman_mcasanova/blob/develop-pacman/imatges/Selecci%C3%B3_021.png)
+![alt text](https://github.com/mariocasanova/pacman_mcasanova/blob/develop-pacman/imatges/Selecci%C3%B3_022.png)
+
+* Necessitem crear la classe `pacman.js`
+
 ...
