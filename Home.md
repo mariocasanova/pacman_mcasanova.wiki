@@ -361,3 +361,7 @@ Recorda d'afegir la clase al `joc.html`
 _En aquest moment el nostre pacman es tindria que veure aixi_
 
 ![alt text](https://github.com/mariocasanova/pacman_mcasanova/blob/master/imatges/Selecci%C3%B3_132.png)
+
+#### Anem doncs a crear `pacman.js` i afegir-lo al nostre mapa
+* Primer de tot necessitem crear la classe `pacman.js`
+...
