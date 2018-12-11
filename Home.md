@@ -362,6 +362,59 @@ _En aquest moment el nostre pacman es tindria que veure aixi_
 
 ![alt text](https://github.com/mariocasanova/pacman_mcasanova/blob/master/imatges/Selecci%C3%B3_132.png)
 
+#### Anem a afegir poders al nostre mapa 
+* Crearem la classe `poder.js`
+
+```javascript
+class poder extends gameObject{
+  constructor(x,y){
+    super(x,y);
+    this.radius = 16;
+  };
+
+  show(){
+    image(poderImg,this.coordenadaX*IMGSIZE,this.coordenadaY*IMGSIZE);
+  };
+
+};
+```
+* Tot seguir l'afegirem a `sketch.js` 
+
+```javascript
+var poderImg; `Variable per afegir una imatge al poder`
+var poders = []; `Array per afegir tots els poders al mapa`
+
+function preload(){
+  poderImg = loadImage("imatges/grape.png"); `Imatge Grape`
+};
+```
+
+```javascript
+function setup(){
+  for(var i = 0; i < plat.files; i++){
+    for(var j = 0; j < plat.columnes; j++){
+       if(plat.platform[i][j] == '&') `Quan es trobi el caracter afegirà un poder`
+         poders.push(new poder(j,i)); 
+    }
+  }
+};
+```
+
+```javascript
+function draw(){
+  for(var i=0; i < poders.length; i++){
+    poders[i].show();
+  };
+```
+##### En aquest moment el nostre pacman es tindrà que visualitzar aixi
+
+
+
+
+
+
+
+
 #### Anem doncs a crear `pacman.js` i afegir-lo al nostre mapa
 * Primer de tot crearem una nova branca `develop-pacman` - On realitzarem tota l'acció del pacman
 
