@@ -489,6 +489,8 @@ class fantasma extends gameObject {
     this.frame = (this.frame == 5)?0:this.frame;
   };
 ...
+
+```javascript
 var pacmanImg;
 var pacman;
 
@@ -512,5 +514,51 @@ function draw(){
   background(0);
   textAlign(LEFT);
   pacman.show();  // Cridarem a la funció .show de la classe `pacman` per visualitzar-lo al mapa
+};
+```
+
+_En aquest moment ja tindriam que visualitzar el nostre pacman, i veure el nostre mapa aixi_
+
+IMATGE HERE
+
+***
+
+#### Be, doncs ara anem a fer que el pacman tingui moviment per el mapa
+* A la classe `pacman` afegirem una altre funcio `move` la qual tindrà un parametre `d` aixi:
+
+```javascript
+move(d){
+    this.direction = d;
+    if(this.direction == 0){
+      this.coordenadaX += 32;
+    }
+    if(this.direction == 1){
+      this.coordenadaY += 32;
+    }
+    if(this.direction == 2){
+      this.coordenadaX -= 32;
+    }
+    if(this.direction == 3){
+      this.coordenadaY -= 32;
+    }
+  };
+```
+
+* I a `sketch.js` afegirem el seguent:
+
+```javascript
+function keyPressed(){
+    if(keyCode == RIGHT_ARROW){
+        pacman.move(0);
+    }
+    if(keyCode == LEFT_ARROW){
+        pacman.move(2);
+    }
+    if(keyCode == DOWN_ARROW){
+        pacman.move(1);
+    }
+    if(keyCode == UP_ARROW){
+        pacman.move(3);
+    }
 };
 ```
