@@ -273,17 +273,17 @@ class gameObject {
 ```
 
 #### Creació d'arxiu `roca.js` on afegirem les roques del mapa on el pacman col·lisionara si es topa amb elles.
-* Crearem l'arxiu i afegirem la estructura principal amb la seva funció. (Cal recordar que la funció de la roca tindrà dos parametres (x,y) per rebre les dimensions)
+* Crearem l'arxiu i afegirem la estructura principal amb la seva funció. (Cal recordar que la funció de la roca tindrà dos parametres (x,y) per rebre les dimensions). També heretara de gameObject, amb el qual tindrà les coordenades.
+* funcio show() amb la qual mostrarem la icona
 
 ```javascript
-function Roca(x,y){ `Funció amb dos parametres rebuts x,y`
-  this.x = x;
-  this.y = y;
-
-  this.show = function(){ 
-    image(rocaImg,x,y);
- `li direm que show es una funció la qual li passarem una imatge creada al sketch.js i les dues variables de posició`
-  }
+class roca extends gameObject{
+  constructor(x,y){
+    super(x,y);
+  };
+  show(){
+    image(rocaImg,this.coordenadaX*IMGSIZE,this.coordenadaY*IMGSIZE);
+  };
 }
 ```
 
@@ -320,6 +320,7 @@ Recorda d'afegir la clase al `joc.html`
   <script src="llibreries/p5.min.js" type="text/javascript"></script>
   <script src="llibreries/addons/p5.dom.min.js" type="text/javascript"></script>
   <script src="llibreries/addons/p5.sound.min.js" type="text/javascript"></script>
+  <script src="gameObject.js" type="text/javascript"></script>
   <script src="roca.js" type="text/javascript"></script>
   <script src="plataforma.js" type="text/javascript"></script>
   <script src="sketch.js" type="text/javascript"></script>
@@ -332,14 +333,16 @@ _En aquest moment el nostre pacman es tindria que veure aixi_
 ***
 #### Crearem `menjar.js` per afegir el menjar per al nostre pacman
 * Un cop creat afegirem l'estructura bàsica a la classe `menjar.js`
+* La qual també exten de gameObject, i te una funció `show` que el mostra
 ```javascript
-function Menjar(x,y){ `Funció amb dos parametres (x,y) per posicionar el menjar`
-    this.x = x;
-    this.y = y;
-    this.radius = 16;  `Afegirem un radius, per la desaparició de l'objecte quan el pacman passi per damunt`
-    this.show = function(){
-      image(menjarImg,this.x,this.y); `direm que .show es una funció la qual se li passa una imatge, i les variables de posició x,y`
-    }
+class menjar extends gameObject{
+  constructor(x,y){
+    super(x,y);
+    this.radius = 16;
+  };
+  show(){
+    image(menjarImg,this.coordenadaX*IMGSIZE,this.coordenadaY*IMGSIZE);
+  };
 }
 ```
 * Ara, farem el mateix que amb plataforma i roca. Afegirem la llogica i les referències a `sketch.js` de la següent manera
@@ -383,6 +386,7 @@ Recorda d'afegir la clase al `joc.html`
   <script src="llibreries/p5.min.js" type="text/javascript"></script>
   <script src="llibreries/addons/p5.dom.min.js" type="text/javascript"></script>
   <script src="llibreries/addons/p5.sound.min.js" type="text/javascript"></script>
+  <script src="gameObject.js" type="text/javascript"></script>
   <script src="roca.js" type="text/javascript"></script>
   <script src="plataforma.js" type="text/javascript"></script>
   <script src="menjar.js" type="text/javascript"></script>
@@ -438,14 +442,27 @@ function draw(){
     poders[i].show();
   };
 ```
+
+* Ara farem un canvi en la creació del mapa passant-li les constants, multiplicades per la imatge, i afegirem el footer per afegir un camp abaix del pacman, per comptar vides,...
+
+> Avans
+```javascript
+function setup(){
+  plat = new plataforma();
+  createCanvas(900x600);
+```
+
+> Despres
+```javascript
+function setup(){
+  plat = new plataforma();
+  createCanvas(plat.columnes*IMGSIZE,plat.files*IMGSIZE+FOOTER);
+```
 ##### En aquest moment el nostre pacman es tindrà que visualitzar aixi
 
+IMATGE HERE
 
-
-
-
-
-
+-------------------------------------------------------------------------------------------------------------------
 
 #### Anem doncs a crear `pacman.js` i afegir-lo al nostre mapa
 * Primer de tot crearem una nova branca `develop-pacman` - On realitzarem tota l'acció del pacman
@@ -456,4 +473,44 @@ function draw(){
 
 * Necessitem crear la classe `pacman.js`
 
+```javascript
+class fantasma extends gameObject {
+  constructor(x,y){
+    super(x,y);
+    this.frame = 0; // Per canviar de imatge i simular moviment
+    this.direction = 0; // Per controlar la direcció del pacman
+    this.radius = 16; // Radi (Meitat d'imatge 32/2 = 16)
+    this.score = 0; // Comptar puntiació
+    this.lives = 3; // Comptar vides
+  };
+
+  show(){
+    image(pacmanImg, this.coordenadaX, this.coordenadaY, 32, 32, 32*this.frame++, 32*this.direction, 32, 32);﻿
+    this.frame = (this.frame == 5)?0:this.frame;
+  };
 ...
+var pacmanImg;
+var pacman;
+
+function preload(){
+  pacmanImg = loadImage("imatges/pac.png"); // Imatge pacman
+};
+
+function setup(){
+  plat = new plataforma();
+  createCanvas(plat.columnes*IMGSIZE,plat.files*IMGSIZE+FOOTER);
+  for(var i = 0; i < plat.files; i++){
+    for(var j = 0; j < plat.columnes; j++){
+       if(plat.platform[i][j] == '+')
+         pacman = (new fantasma(j * IMGSIZE, i * IMGSIZE)); // Afegirem el pacman on trobi el caracter `+` amb les                              seves propietats
+    }
+  }
+  textSize(30);
+};
+
+function draw(){
+  background(0);
+  textAlign(LEFT);
+  pacman.show();  // Cridarem a la funció .show de la classe `pacman` per visualitzar-lo al mapa
+};
+```
