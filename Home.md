@@ -490,6 +490,7 @@ class fantasma extends gameObject {
   };
 ...
 
+
 ```javascript
 var pacmanImg;
 var pacman;
