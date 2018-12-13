@@ -105,9 +105,16 @@ _En aquest moment el nostre projecte tindria que visualitzarse aixi_
 * On afegirem primerament una funció sense parametres que la faigi referència
 
 ```javascript
-function Plataforma() {
-  this.files = 20;
-  this.columnes = 29;
+const FILES = 20;
+const COLUMNES = 29;
+const IMGSIZE = 32;
+const FOOTER = 150;
+
+class plataforma {
+  constructor(){
+  this.files = rows;
+  this.columnes = columns;
+  }
 }
 ```
 `Crearem dues propietats, files i columnes per la dimensió de la nostra plataforma (x,y) i les inicialitzarem`
@@ -118,7 +125,8 @@ i un `'-'` el cami del nostre pacman.
 
 _En aquest moment la nostra clase plataforma.js tindria que quedar aixi_
 ```javascript
-function Plataforma() {
+class plataforma {
+  constructor(){
   this.files = 20;
   this.columnes = 29;
   this.plataforma = [
@@ -239,6 +247,30 @@ function draw(){
 ```
 
 ***
+
+#### Creació de la classe `GameObject` la qual ens servira per passar les diferents coordenades a totes la clases. Aquesta classe nomes tindrà dues propietats (x,y).
+
+
+```javascript
+class gameObject {
+  constructor(x,y){
+    this.coordenadaX = x;
+    this.coordenadaY = y;
+  }
+}
+```
+
+* L'afegirem el primer al `joc.html` 
+
+```javascript
+  <script src="llibreries/p5.min.js" type="text/javascript"></script>
+  <script src="llibreries/addons/p5.dom.min.js" type="text/javascript"></script>
+  <script src="llibreries/addons/p5.sound.min.js" type="text/javascript"></script>
+  <script src="gameObject.js" type="text/javascript"></script>
+  <script src="roca.js" type="text/javascript"></script>
+  <script src="plataforma.js" type="text/javascript"></script>
+  <script src="sketch.js" type="text/javascript"></script>
+```
 
 #### Creació d'arxiu `roca.js` on afegirem les roques del mapa on el pacman col·lisionara si es topa amb elles.
 * Crearem l'arxiu i afegirem la estructura principal amb la seva funció. (Cal recordar que la funció de la roca tindrà dos parametres (x,y) per rebre les dimensions)
