@@ -334,6 +334,7 @@ _En aquest moment el nostre pacman es tindria que veure aixi_
 #### Crearem `menjar.js` per afegir el menjar per al nostre pacman
 * Un cop creat afegirem l'estructura bàsica a la classe `menjar.js`
 * La qual també exten de gameObject, i te una funció `show` que el mostra
+
 ```javascript
 class menjar extends gameObject{
   constructor(x,y){
@@ -488,7 +489,7 @@ class fantasma extends gameObject {
     image(pacmanImg, this.coordenadaX, this.coordenadaY, 32, 32, 32*this.frame++, 32*this.direction, 32, 32);﻿
     this.frame = (this.frame == 5)?0:this.frame;
   };
-...
+```
 
 
 ```javascript
