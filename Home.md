@@ -461,7 +461,8 @@ function setup(){
 ```
 ##### En aquest moment el nostre pacman es tindrà que visualitzar aixi
 
-IMATGE HERE
+![alt text](https://github.com/mariocasanova/pacman_mcasanova/blob/master/imatges/Selecci%C3%B3_132.png)
+
 
 -------------------------------------------------------------------------------------------------------------------
 
@@ -521,7 +522,7 @@ function draw(){
 
 _En aquest moment ja tindriam que visualitzar el nostre pacman, i veure el nostre mapa aixi_
 
-IMATGE HERE
+![alt text](https://github.com/mariocasanova/pacman_mcasanova/blob/master/imatges/Selecci%C3%B3_047.png)
 
 ***
 
